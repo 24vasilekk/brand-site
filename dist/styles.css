@@ -128,3 +128,6 @@ footer{background:var(--ink);color:var(--milk);padding:100px 4.5vw 30px}.footer-
   .blog-card-action{width:max-content;margin-top:17px;padding:9px 11px;font-size:8px}
   .blog-card-action .ui-arrow{width:11px;height:11px}
 }
+
+.footer-requisites{margin-left:auto;color:rgba(255,247,230,.72);line-height:1.5}
+@media(max-width:600px){.footer-requisites{margin-left:0}}
