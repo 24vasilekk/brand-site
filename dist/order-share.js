@@ -1,6 +1,18 @@
+let nextOrder = 0;
+const orderButtons = new Map();
+function refreshOrders() {
+  const seconds = Math.max(0, Math.ceil((nextOrder - Date.now()) / 1000));
+  for (const [button, busy] of orderButtons) {
+    button.disabled = busy() || seconds > 0;
+    button.textContent = seconds > 15 ? 'Отправка временно ограничена' :
+      seconds ? 'Повторить через ' + seconds + ' с' : 'Отправить заказ в Telegram';
+  }
+  if (seconds) setTimeout(refreshOrders, 1000);
+}
 function setupOrder(button, link, status) {
   let selection = [];
   let busy = false;
+  orderButtons.set(button, () => busy);
   const contact = document.createElement("input");
   contact.placeholder = "@username для ответа";
   contact.setAttribute("aria-label", "Ваш Telegram для ответа");
@@ -48,7 +60,7 @@ function setupOrder(button, link, status) {
   }
 
   button.onclick = async () => {
-    if (busy || !selection.length) return;
+    if (busy || !selection.length || Date.now() < nextOrder) return;
     const username = contact.value.trim().replace(/^@/, "");
     if (!/^[a-zA-Z][a-zA-Z0-9_]{3,31}$/.test(username)) {
       status.textContent = "Укажите свой ник в Telegram для ответа.";
@@ -69,20 +81,32 @@ function setupOrder(button, link, status) {
       const response = await fetch("/api/order", {
         method:"POST", body:data, headers:{"X-US-Order":"1"}, signal:AbortSignal.timeout(45000)
       });
+      if (response.status === 429) {
+        const delay = Number(response.headers.get('Retry-After')) || 15;
+        nextOrder = Date.now() + delay * 1000;
+        status.textContent = delay > 15 ? 'Слишком много попыток. Отправка с этой сети ограничена до ' +
+          new Date(nextOrder).toLocaleString('ru-RU') : 'Подождите немного перед повторной отправкой.';
+        return;
+      }
       if (!response.ok || !(await response.json()).ok) throw new Error("Order failed");
+      nextOrder = Date.now() + 15000;
       if (snapshot === selection) {
-        status.textContent = "Telegram принял фото заказа. Ответим вам в @" + username;
-        button.hidden = true;
+        status.textContent = "Мы с вами свяжемся в ближайшее время!";
+        button.hidden = contact.hidden = true;
+        link.textContent = "Написать нам";
+        link.classList.add('order-success');
       }
     } catch {
       status.textContent = "Отправку фото подтвердить не удалось. Напишите @usmgmt.";
     } finally {
       busy = false;
-      button.disabled = false;
+      refreshOrders();
     }
   };
   return items => {
     selection = items;
+    link.classList.remove('order-success');
+    link.textContent = 'Открыть чат без фото';
     button.hidden = contact.hidden = manual.hidden = true;
     files = [];
     button.textContent = "Отправить заказ в Telegram";

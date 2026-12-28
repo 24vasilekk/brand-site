@@ -126,3 +126,4 @@ body:has(dialog[open]){overflow:hidden}
 #bag input,#order-dialog input{width:100%;padding:14px;font-size:16px;border:1px solid currentColor;background:white;color:#720000;margin:12px 0}
 #pick #bag #share-order:disabled,#telegram-button:disabled{opacity:.6}
 #pick #bag .manual-photo,#order-dialog .manual-photo{width:100%;padding:14px;background:#930400;color:white;font-size:16px;text-decoration:none} .manual-photo[hidden]{display:none!important}
+#pick #bag #send.order-success,#order-dialog #archive-chat.order-success{display:block;background:#930400;color:white;text-decoration:none;padding:16px;margin:12px auto 0;text-align:center}#bag input[hidden],#order-dialog input[hidden]{display:none}

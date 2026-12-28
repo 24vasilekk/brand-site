@@ -1,3 +1,31 @@
+export function attempt(times, now, last = times.at(-1) ?? -15000) {
+  const recent = times.filter(time => time > now - 600000);
+  const wait = Math.max(0, last + 15000 - now);
+  recent.push(now);
+  if (recent.length > 15) return {times:[], until:now + 86400000};
+  if (wait <= 0) return {times:recent, until:now};
+  return {times:recent, until:now + wait};
+}
+
+export class OrderLimit {
+  constructor(ctx) {
+    this.storage = ctx.storage;
+  }
+  async fetch() {
+    const now = Date.now();
+    const previous = await this.storage.get('limit');
+    if (previous?.blockedUntil > now) return Response.json({until:previous.blockedUntil});
+    const next = attempt(previous?.times || [], now, previous?.last);
+    const blockedUntil = next.times.length ? 0 : next.until;
+    await this.storage.put('limit', {times:next.times, blockedUntil, last:next.until === now ? now : previous?.last ?? 0});
+    await this.storage.setAlarm(blockedUntil || now + 600000);
+    return Response.json({until:next.until});
+  }
+  async alarm() {
+    await this.storage.deleteAll();
+  }
+}
+
 export default {
   async fetch(request, env) {
     const fail = status => Response.json({ok:false}, {status});
@@ -8,6 +36,12 @@ export default {
     if (!env.BOT_TOKEN || !env.CHAT_ID) return fail(503);
     if (Number(request.headers.get('Content-Length')) > 12000000) return fail(413);
     try {
+      const ip = request.headers.get('CF-Connecting-IP');
+      if (!ip || !env.LIMITS) return fail(503);
+      const limiter = env.LIMITS.get(env.LIMITS.idFromName(ip));
+      const {until} = await (await limiter.fetch('https://limit/')).json();
+      const retry = Math.ceil((until - Date.now()) / 1000);
+      if (retry > 0) return Response.json({ok:false}, {status:429,headers:{'Retry-After':String(retry)}});
       const data = await request.formData();
       const user = data.get('username');
       const photos = data.getAll('photo');
