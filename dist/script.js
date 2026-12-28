@@ -1,3 +1,4 @@
+const shareArchive = setupOrder(document.getElementById("telegram-button"), document.getElementById("archive-chat"), document.getElementById("archive-status"));
 const hero = document.querySelector('.hero');
 if (hero && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   window.addEventListener('scroll', () => {
@@ -90,7 +91,8 @@ if (!initialProduct && new URLSearchParams(window.location.search).get('catalog'
 function openOrder(product, updateUrl = true) {
   sendGoal('product_order_open');
   selectedProduct = product;
-  const message = `Здравствуйте! Хочу заказать принт ${product.title} со своими фотографиями. Подскажите, пожалуйста, какие вещи и размеры доступны и как оформить заказ?`;
+  const message = "Здравствуйте! Хочу заказать футболку с этим принтом.";
+  shareArchive([{name:product.title,image:product.image}], message, message + " " + product.title);
   orderImage.src = product.image;
   orderImage.alt = `Выбранная футболка ${product.title}`;
   orderNumber.textContent = product.title;
@@ -115,12 +117,9 @@ dialog.addEventListener('close', () => {
   if (new URLSearchParams(window.location.search).has('order')) history.replaceState({}, '', `${window.location.pathname}#catalog`);
 });
 
-telegramButton.addEventListener('click', () => {
-  sendGoal('order_telegram');
-  if (!selectedProduct) return;
-  const telegramUrl = `https://t.me/usmgmt?text=${encodeURIComponent(orderMessage.textContent)}`;
-  window.location.assign(telegramUrl);
-});
+[telegramButton, document.getElementById("archive-chat")].forEach(button =>
+  button.addEventListener("click", () => sendGoal("order_telegram"))
+);
 
 function sendGoal(goal) {
   const counterId = window.US_YM_COUNTER_ID;

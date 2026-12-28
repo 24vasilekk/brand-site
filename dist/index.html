@@ -14,30 +14,48 @@
   <meta property="og:url" content="https://usprintstudio.ru/">
   <link rel="canonical" href="https://usprintstudio.ru/">
   <title>Одежда с фото и DTF-принтом на заказ — US Print Studio</title>
-  <link rel="preload" href="/assets/hero-highrise-v2.webp" as="image" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="/styles.css?v=20261116-4">
+  <link rel="stylesheet" href="/pick.css?v=1230"><script src="/order-share.js?v=4"></script><script defer src="/pick.js?v=1229"></script>
   <script src="/metrika.js"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"US Print Studio","legalName":"Катаев Василий Андреевич","taxID":"400331112309","url":"https://usprintstudio.ru/","logo":"https://usprintstudio.ru/assets/us-logo.webp","areaServed":["Россия","СНГ"],"priceRange":"3000 ₽","sameAs":["https://t.me/usprintstudio","https://instagram.com/usprintstudio"],"contactPoint":{"@type":"ContactPoint","contactType":"sales","url":"https://t.me/usmgmt","availableLanguage":"ru"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Сколько стоит одежда с принтом на заказ?","acceptedAnswer":{"@type":"Answer","text":"Базовый заказ с шаблонным принтом стоит 3000 рублей. Дополнительные изменения и нестандартные материалы заранее согласовываются с менеджером."}},{"@type":"Question","name":"Сколько занимает изготовление?","acceptedAnswer":{"@type":"Answer","text":"Обычно 2–4 дня после получения референсов для дизайна и согласования заказа."}},{"@type":"Question","name":"Куда доставляет US Print Studio?","acceptedAnswer":{"@type":"Answer","text":"Доставляем по России и странам СНГ через СДЭК и Почту России. Стоимость и срок доставки рассчитываются отдельно для конкретного города."}},{"@type":"Question","name":"Можно сделать футболку со своим фото?","acceptedAnswer":{"@type":"Answer","text":"Да. Можно выбрать шаблон и прислать свои фотографии или обсудить собственную идею с менеджером."}}]}</script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="logo" href="#top" aria-label="US — на главную"><img src="assets/us-logo.webp" alt="US" width="54" height="38"><span>print studio</span></a>
-    <nav aria-label="Основная навигация"><a href="#catalog">Каталог</a><a href="#works">Наши работы</a><a href="blog/">Блог</a><a href="#contacts">Контакты</a></nav>
-    <a class="header-link goal-link" data-goal="manager_header" href="https://t.me/usmgmt" target="_blank" rel="noopener noreferrer">Обсудить принт <i class="ui-arrow" aria-hidden="true"></i></a>
-  </header>
-
   <main id="top">
-    <section class="hero">
-      <div class="hero-shade"></div>
-      <div class="hero-content">
-        <p class="hero-kicker">подарки, которые остаются рядом</p>
-        <h1>Сделано<br>про <span>вас.</span></h1>
-        <p class="hero-note">не просто принт,<br>а ваша история</p>
-      </div>
-      <div class="hero-bottom"><p>Москва · печатаем на одежде</p><p>01 / 03</p><p>листайте вниз</p></div>
-    </section>
-
+<section id="pick">
+  <div class="bar">
+    <button id="burger" aria-label="Меню" aria-expanded="false" aria-controls="links"><img src="/assets/pick/B2375.webp" alt=""></button>
+    <button class="basket" aria-label="Корзина"><img src="/assets/pick/223B3.webp" alt=""><b id="count">0</b></button>
+  </div>
+  <nav id="links" hidden><a href="#shirts">Футболки</a><a href="#prints">Дизайны</a><a href="#catalog">Архив</a><a href="#faq">Перед заказом</a><a href="#contacts">Контакты</a></nav>
+  <div id="promo">
+    <button id="ball" aria-label="Лопнуть шарик"><img src="/assets/pick/B9B9A.webp" alt=""></button>
+    <h1><img src="/assets/pick/0AE3E.webp" alt="Скидки до 35%"></h1>
+    <div id="clock" role="timer"></div>
+  </div>
+  <hr>
+  <h2 id="shirts"><img src="/assets/pick/EEC5E.webp" alt="Выберем футболочку"></h2>
+  <div class="rail"></div>
+  <img class="join" src="/assets/pick/58426.webp" alt="Плюс">
+  <h2 id="prints"><img src="/assets/pick/7D361.webp" alt="Выберем дизайн"></h2>
+  <div class="rail"></div>
+  <button class="basket view"><img src="/assets/pick/34C1E.webp" alt="Посмотреть корзину"></button>
+  <dialog id="bag">
+    <button id="dismiss">Закрыть</button>
+    <h2>Корзина</h2>
+    <div id="items"></div>
+    <div id="order-actions" hidden>
+      <button id="share-order" hidden>Написать в Telegram</button>
+      <p id="share-status" role="status"></p>
+      <a id="send">Открыть чат без фото</a>
+    </div>
+  </dialog>
+</section>
+    <div class="studio-photos" role="group" aria-label="Готовые заказы US">
+      <img src="/assets/pick/us-6779.webp" alt="Чёрная футболка с детскими фотографиями и подарочная коробка US" loading="lazy" width="720" height="960">
+      <img src="/assets/pick/us-6825.webp" alt="Футболка с фотографией пары в коробке с красным сердцем" loading="lazy" width="720" height="960">
+      <img src="/assets/pick/us-6854.webp" alt="Принт с памятными датами и фирменная бирка US" loading="lazy" width="720" height="960">
+    </div>
     <section class="catalog" id="catalog">
       <div class="section-top reveal">
         <p class="section-label">01 — каталог</p>
@@ -49,83 +67,7 @@
       </div>
     </section>
 
-    <section class="print-note" aria-labelledby="print-note-title">
-      <div class="print-note-title">
-        <p class="section-label">футболка с вашей историей</p>
-        <h2 id="print-note-title">Не сувенир.<br><span>Личная вещь.</span></h2>
-      </div>
-      <div class="print-note-copy">
-        <p class="print-note-lead">US делает футболки, худи, зип-худи, лонгсливы и свитшоты с подарочными DTF-принтами — про маму, сестру, друга, вашу дату или фразу, понятную только двоим.</p>
-        <ol class="print-steps">
-          <li><span>выбираете</span><p>Берёте готовый шаблон из каталога или присылаете свою идею.</p></li>
-          <li><span>добавляете своё</span><p>Отправляете фотографии, текст и рассказываете, для кого подарок.</p></li>
-          <li><span>согласовываем</span><p>В Telegram уточняем размер, цвет, стоимость, сроки и все детали будущей вещи.</p></li>
-        </ol>
-        <p class="price-note"><strong>Базовый заказ с шаблонным принтом — 3000 ₽.</strong> Дополнительные изменения и нестандартные материалы обсудим с вами заранее.</p>
-      </div>
-      <div class="drawn-loop" aria-hidden="true"><svg viewBox="0 0 260 150"><path d="M17 101C52 25 195 18 232 66C268 113 169 141 92 119C33 102 68 47 142 50C196 52 220 79 210 98"/></svg></div>
-    </section>
-
-    <section class="editorial" id="works">
-      <div class="editorial-head reveal">
-        <p class="section-label">истории на вещах</p>
-        <h2>Не просто фото.<br><span>Это про своих.</span></h2>
-        <p>Реальные заказы US: семейные фразы, любимые кадры и те самые люди, которым хочется сказать чуть больше.</p>
-      </div>
-      <div class="story-grid">
-        <article class="story-card story-mama">
-          <div class="story-image"><img src="assets/editorial/mama.webp" alt="Футболки US с семейными фотографиями" loading="lazy" decoding="async"><p>мама —<br>наш первый дом</p></div>
-          <div class="story-meta"><span class="story-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 3C25 15 30 20 43 23C30 26 26 31 23 44C21 31 16 27 4 24C16 20 21 15 24 3Z"/></svg></span><h3>Для той, кто помнит всё</h3><a class="goal-link" data-goal="story_order" href="https://t.me/usmgmt" target="_blank" rel="noopener noreferrer">Сделать своим <i class="ui-arrow" aria-hidden="true"></i></a></div>
-        </article>
-        <article class="story-card story-sister">
-          <div class="story-image"><img src="assets/editorial/sister.webp" alt="Футболка US с принтом про сестру" loading="lazy" decoding="async"><p>одна история<br>на двоих</p></div>
-          <div class="story-meta"><span class="story-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 3C25 15 30 20 43 23C30 26 26 31 23 44C21 31 16 27 4 24C16 20 21 15 24 3Z"/></svg></span><h3>Родные — это навсегда</h3><a class="goal-link" data-goal="story_order" href="https://t.me/usmgmt" target="_blank" rel="noopener noreferrer">Сделать своим <i class="ui-arrow" aria-hidden="true"></i></a></div>
-        </article>
-        <article class="story-card story-packing">
-          <div class="story-image"><img src="assets/editorial/packing.webp" alt="Упаковка заказа US и футболка с принтом I love you" loading="lazy" decoding="async"><div class="story-tape">готовим ваш подарок</div><p>всё важное —<br>в одной коробке</p></div>
-          <div class="story-meta"><span class="story-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 3C25 15 30 20 43 23C30 26 26 31 23 44C21 31 16 27 4 24C16 20 21 15 24 3Z"/></svg></span><h3>Собрано с вниманием</h3><a class="goal-link" data-goal="story_order" href="https://t.me/usmgmt" target="_blank" rel="noopener noreferrer">Сделать своим <i class="ui-arrow" aria-hidden="true"></i></a></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="order-terms" aria-labelledby="order-terms-title">
-      <div class="order-terms-heading">
-        <p class="section-label">без мелкого шрифта</p>
-        <h2 id="order-terms-title">Как всё<br><span>происходит</span></h2>
-        <p class="order-terms-note">понятно до заказа</p>
-      </div>
-      <div class="order-terms-grid">
-        <article><span>01</span><h3>3000 ₽</h3><p>Столько стоит базовый заказ с шаблонным принтом. Дополнительную персонализацию, нестандартную вещь или сложную доработку макета обсудим отдельно.</p></article>
-        <article><span>02</span><h3>2–4 дня</h3><p>Обычный срок изготовления после того, как получили референсы для дизайна и согласовали все детали заказа.</p></article>
-        <article><span>03</span><h3>Россия и СНГ</h3><p>Отправляем СДЭКом и Почтой России. Стоимость и срок доставки рассчитываем отдельно для вашего города.</p></article>
-        <article><span>04</span><h3>Оплата без сюрпризов</h3><p>Онлайн-оплаты на сайте нет. Способ и момент оплаты согласовываем с вами в Telegram до запуска вещи в печать.</p></article>
-      </div>
-      <a class="terms-link" href="/delivery-and-payment/">Все условия заказа и возврата <i class="ui-arrow" aria-hidden="true"></i></a>
-    </section>
-
-    <section class="service-directory" aria-labelledby="service-directory-title">
-      <div class="service-directory-heading"><p class="section-label">US / что печатаем</p><h2 id="service-directory-title">Выберите<br><span>свою вещь</span></h2><p>Пять направлений — с примерами, материалами, сроками и ценой.</p></div>
-      <div class="service-directory-list">
-        <a href="/pechat-na-futbolkah/"><small>01</small><h3>Печать на футболках</h3><span class="service-directory-meta">плотность 200–350 г/м²</span><b class="service-directory-action">Смотреть <i class="ui-arrow" aria-hidden="true"></i></b></a>
-        <a href="/pechat-na-hudi/"><small>02</small><h3>Печать на худи</h3><span class="service-directory-meta">худи и зип-худи</span><b class="service-directory-action">Смотреть <i class="ui-arrow" aria-hidden="true"></i></b></a>
-        <a href="/pechat-foto-na-odezhde/"><small>03</small><h3>Печать фото на одежде</h3><span class="service-directory-meta">ваш кадр — ваш дизайн</span><b class="service-directory-action">Смотреть <i class="ui-arrow" aria-hidden="true"></i></b></a>
-        <a href="/dtf-pechat-na-odezhde/"><small>04</small><h3>DTF-печать</h3><span class="service-directory-meta">полноцветная технология</span><b class="service-directory-action">Смотреть <i class="ui-arrow" aria-hidden="true"></i></b></a>
-        <a href="/odezhda-s-printom-na-zakaz/"><small>05</small><h3>Одежда с принтом</h3><span class="service-directory-meta">шаблон или дизайн с нуля</span><b class="service-directory-action">Смотреть <i class="ui-arrow" aria-hidden="true"></i></b></a>
-      </div>
-    </section>
-
-    <section class="journal-preview" aria-labelledby="journal-title">
-      <div class="journal-heading"><p class="section-label">US / журнал</p><h2 id="journal-title">О фото,<br><span>подарках</span><br>и принтах</h2></div>
-      <div class="journal-list">
-        <a href="blog/kak-vybrat-foto-dlya-printa/"><span>практика</span><h3>Как выбрать фото для принта на футболке</h3><i class="ui-arrow" aria-hidden="true"></i></a>
-        <a href="blog/futbolka-s-foto-v-podarok/"><span>идеи</span><h3>Футболка с фото в подарок: как сделать лично, а не банально</h3><i class="ui-arrow" aria-hidden="true"></i></a>
-        <a href="blog/dtf-pechat-na-odezhde/"><span>печать</span><h3>DTF-печать: как изображение появляется на одежде</h3><i class="ui-arrow" aria-hidden="true"></i></a>
-        <a href="blog/kak-vybrat-plotnost-futbolki/"><span>материал</span><h3>Плотность футболки 200–350 г/м²: какую выбрать</h3><i class="ui-arrow" aria-hidden="true"></i></a>
-        <a class="journal-all" href="blog/"><span>читать всё</span><h3>Перейти в блог US</h3><i class="ui-arrow" aria-hidden="true"></i></a>
-      </div>
-    </section>
-
-    <section class="faq" aria-labelledby="faq-title">
+    <section id="faq" class="faq" aria-labelledby="faq-title">
       <div><p class="section-label">коротко о заказе</p><h2 id="faq-title">Перед тем,<br><span>как написать</span></h2></div>
       <div class="faq-list">
         <details><summary>Можно сделать футболку со своим фото?</summary><p>Да. Выберите близкий по настроению шаблон и пришлите фотографии менеджеру. Если готового решения нет, расскажите идею — обсудим, как собрать её в принт.</p></details>
@@ -167,10 +109,11 @@
       <p class="section-label">ваш выбор</p>
       <h2 id="order-title">Отправим<br><span>в Telegram?</span></h2>
       <div class="message-preview"><span>Сообщение</span><p id="order-message"></p></div>
-      <button class="telegram-button" id="telegram-button" type="button">Написать менеджеру <i class="ui-arrow" aria-hidden="true"></i></button>
-      <p class="share-note">Откроется личный чат с менеджером @usmgmt. Сообщение уже заполнено — останется нажать «Отправить».</p>
+      <button class="telegram-button" id="telegram-button" hidden>Написать в Telegram</button>
+      <p class="share-note" role="status" id="archive-status"></p>
+      <a id="archive-chat">Открыть чат без фото</a>
     </div>
   </dialog>
-  <script src="script.js?v=20261117-3"></script>
+  <script src="script.js?v=20261228-1"></script>
 </body>
 </html>
